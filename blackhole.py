@@ -1,7 +1,7 @@
 import math
 
-image_width = 40
-image_height = 20
+image_width = 400
+image_height = 200
 step_size = 0.1
 maximum_steps = 500
 
@@ -15,7 +15,6 @@ viewport_upper_left_x = -viewport_width / 2
 viewport_upper_left_y = -viewport_height / 2
 pixel00loc_x = viewport_upper_left_x + 0.5 * (pixel_delta_u)
 pixel00loc_y = viewport_upper_left_y + 0.5 * (pixel_delta_v)
-
 
 big_circle = 20
 
@@ -34,9 +33,15 @@ def ray(dir_x, dir_y, dir_z):
             return "."
     return "Ran out of steps"
 
-for j in range(image_height):
-    for i in range(image_width):
-        pixel_center_u = pixel00loc_x + (i * pixel_delta_u)
-        pixel_center_v = pixel00loc_y + (j * pixel_delta_v)
-        print(ray(-1, pixel_center_u, pixel_center_v), end="")
-    print()
+with open("image.ppm", "w") as f:
+    f.write(f"P3\n{image_width} {image_height}\n255\n")
+
+    for j in range(image_height):
+        for i in range(image_width):
+            pixel_center_u = pixel00loc_x + (i * pixel_delta_u)
+            pixel_center_v = pixel00loc_y + (j * pixel_delta_v)
+            ray_result = ray(-1, pixel_center_u, pixel_center_v)
+            if ray_result == "#":
+                f.write("0 0 0\n")
+            if ray_result == ".":
+                f.write("255 255 255\n")
