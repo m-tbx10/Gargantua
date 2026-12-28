@@ -30,7 +30,10 @@ def ray(dir_x, dir_y, dir_z):
         if distance < 1:
             return "#"
         if distance > big_circle:
-            return "."
+            if ((math.floor(dir_y * 20) + math.floor(dir_z * 20)) % 2) == 0:
+                return "-"
+            else:
+                return "+"
     return "Ran out of steps"
 
 with open("image.ppm", "w") as f:
@@ -43,5 +46,7 @@ with open("image.ppm", "w") as f:
             ray_result = ray(-1, pixel_center_u, pixel_center_v)
             if ray_result == "#":
                 f.write("0 0 0\n")
-            if ray_result == ".":
+            if ray_result == "+":
                 f.write("255 255 255\n")
+            if ray_result == "-":
+                f.write("128 128 128\n")
