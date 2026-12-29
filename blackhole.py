@@ -1,5 +1,5 @@
 import math
-from vec3 import Vec3, unit_vector
+from vec3 import Vec3, unit_vector, cross
 
 strength = 0.5
 
@@ -8,7 +8,7 @@ image_height = 200
 step_size = 0.1
 maximum_steps = 500
 
-viewport_width = 0.6
+viewport_width = 1.2
 viewport_height = viewport_width * (image_height/image_width)
 
 focal_length = 1.0
@@ -29,8 +29,10 @@ big_circle = 20
 def ray(origin, direction):
     position = Vec3(origin.x(), origin.y(), origin.z())   # fresh copy
     distance = position.length()
+    direction = unit_vector(direction)
+    h2 = cross(position, direction).length_squared()
     for i in range(maximum_steps):
-        gravity = strength / distance**2
+        gravity = 1.5 * (h2 / distance**4)
         to_hole = unit_vector(-position)
         direction += to_hole * step_size * gravity
         position += step_size * direction
